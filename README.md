@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Bakery Ordering and Inventory System
 
-## Getting Started
+A web-based Online Transaction Processing (OLTP) system for home-based and small custom bakeries, built for the CS 341 Database Systems course project.
 
-First, run the development server:
+Many small bakeries still keep orders, payments and stock in a notes app or chat history. This system replaces that with a single linked database. It records customers, custom orders (with design notes, scheduled date and pickup or delivery), advance and balance payments, products and recipes, ingredient stock and suppliers. Business rules such as the one-week notice and the 50% advance are enforced in the database with triggers and stored procedures, and stock is tracked against reorder levels so shortages are noticed early.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Users
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Owner / Manager:** manages customers, orders, payments, products, recipes, stock and suppliers
+- **Kitchen helper:** views the day's orders and design notes, updates order status and stock
+- **Rider:** views delivery orders and addresses, marks orders delivered
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Frontend and backend:** Next.js (React, App Router, route handlers)
+- **Database:** PostgreSQL (PL/pgSQL triggers, stored procedures and views)
+- **Connectivity:** `pg` library with raw SQL (no ORM)
 
-## Learn More
+## Team
 
-To learn more about Next.js, take a look at the following resources:
+- Hiba Faisal (30615)
+- Sakina Fatima (30508)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Install Node.js (LTS) and PostgreSQL.
+2. Create a database named `bakery`.
+3. Run the scripts in the `db/` folder, in this order: `schema.sql`, `logic.sql`, `seed.sql`.
+4. Copy `.env.example` to `.env.local` and fill in your PostgreSQL password.
+5. Install dependencies and start the app:
 
-## Deploy on Vercel
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+6. Open http://localhost:3000 in your browser.
