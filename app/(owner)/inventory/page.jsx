@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 import { Modal, Pill, input, label, card, btnSoft, th } from '@/components/ui';
 
-const UNITS = ['g', 'ml', 'pcs'];
+const UNITS = ['kg', 'g', 'ml', 'pcs'];
 const fmt = (n) => Number(n).toLocaleString('en-US');
 
 export default function InventoryPage() {
