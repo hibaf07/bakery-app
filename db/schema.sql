@@ -84,3 +84,7 @@ CREATE TABLE payment (
   method       VARCHAR(10) NOT NULL CHECK (method IN ('online','e-card','cash')),
   pay_date     DATE NOT NULL DEFAULT CURRENT_DATE
 );
+
+ALTER TABLE orders
+ADD COLUMN approval_status VARCHAR(20) NOT NULL DEFAULT 'pending'
+CHECK (approval_status IN ('pending', 'approved', 'rejected'));
