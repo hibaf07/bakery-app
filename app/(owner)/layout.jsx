@@ -1,8 +1,10 @@
+import { cookies } from 'next/headers';
+import { COOKIE, readToken } from '@/lib/session';
 import Sidebar from '@/components/Sidebar';
 
-export default function OwnerLayout({ children }) {
-  // TODO: replace with the real logged-in user once Person A's session (A1) works
-  const user = { name: 'Saima Rashid', role: 'Owner' };
+export default async function OwnerLayout({ children }) {
+  const session = readToken((await cookies()).get(COOKIE)?.value);
+  const user = { name: session?.name ?? '', role: 'Owner' };
 
   return (
     <div className="flex min-h-screen bg-[#FDF0F0]">
