@@ -2,10 +2,24 @@ import { NextResponse } from 'next/server';
 import db from '@/lib/db';
 import { fail } from '@/lib/http';
 import { COOKIE, readToken } from '@/lib/session';
-import { createOrder } from '@/lib/queries/orders';
+import { createOrder, listOrders } from '@/lib/queries/orders';
 
 const bad = (error) => NextResponse.json({ error }, { status: 400 });
 const positive = (n) => Number.isInteger(Number(n)) && Number(n) > 0;
+
+export async function GET(req) {
+  try {
+    const p = new URL(req.url).searchParams;
+    const orders = await listOrders(db, {
+      q: p.get('q') ?? '',
+      status: p.get('status') ?? '',
+      type: p.get('type') ?? '',
+    });
+    return NextResponse.json({ orders });
+  } catch (err) {
+    return fail('GET /api/orders', err);
+  }
+}
 
 export async function POST(req) {
   try {
