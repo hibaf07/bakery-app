@@ -16,7 +16,7 @@ INSERT INTO supplier (name,email,address,phone) VALUES
  ('Karachi Baking Supplies','kbs@example.com','Saddar, Karachi','021-1111111'),
  ('Box and Wrap Co','box@example.com','Korangi, Karachi','021-2222222'),
  ('Decor House','decor@example.com','Tariq Road, Karachi','021-3333333');
-
+ 
 INSERT INTO product (name,category,price) VALUES
  ('Custom Cake (1 lb)','Cake',3500),
  ('Custom Cake (2 lb)','Cake',6500),

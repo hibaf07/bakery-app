@@ -34,5 +34,5 @@ export function proxy(req) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/|favicon.ico|.*\\.svg$).*)'],
+  matcher: ['/((?!_next/|favicon.ico|.*\\.(?:svg|jpg|jpeg|png|webp|gif|ico)$).*)'],
 };
