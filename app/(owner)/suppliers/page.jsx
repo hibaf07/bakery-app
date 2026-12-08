@@ -34,7 +34,15 @@ export default function SuppliersPage() {
     setModal(null);
     load();
   }
-
+  async function remove(s) {
+    if (!window.confirm(`Delete supplier "${s.name}"?`)) return;
+    try {
+      await api(`/api/suppliers/${s.supplier_id}`, { method: 'DELETE' });
+      load();
+    } catch (e) {
+      setError(e.message);
+    }
+  }
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
   return (
@@ -58,6 +66,7 @@ export default function SuppliersPage() {
             <div className="mt-4 flex gap-2">
               <button onClick={() => openForm(s)} className={btnSoft}>Edit</button>
               <button onClick={() => setModal({ type: 'items', supplier: s })} className={btnSoft}>Supplied items</button>
+                            <button onClick={() => remove(s)} className={btnSoft}>Delete</button>
             </div>
           </div>
         ))}
